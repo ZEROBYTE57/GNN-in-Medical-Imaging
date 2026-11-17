@@ -143,7 +143,7 @@ def left_column(f, example):
     y = f.down(cx, b, "343 controls; half per\nsite called “patient”")
     b = f.node(x, y, w, "Disease: the known answer", [
         "10 regions, ranked on a held-out set;",
-        "shared signal in fake patients only,",
+        "shared signal in pseudo-patients only,",
         "×1/×2/×4 real effect ($\\ell$) → 45 true edges"], fc=DISEASE_BG, ec=DISEASE, tc=DISEASE, lw=0.8)
     y = f.down(cx, b, "then, on the\nplanted scans")
     b = f.node(x, y, w, "Scanner: the known trap", [
@@ -177,7 +177,7 @@ def right_column(f):
         "CF-Site: train on $x_i$ and $\\tilde{x}_i$ (other scanner);",
         "oracle: $\\tilde{x}_i$ = the true scanner-B scan"])
     entry_y = top - 1.6
-    y = f.down(cx, b, "train $f$: fake patients\nvs fake controls")
+    y = f.down(cx, b, "train $f$: pseudo-patients\nvs pseudo-controls")
     # model container: four alternatives
     models = [("Log. regression", ["6,670 edges, L2", "expl.: |coef.|"]),
               ("MLP", ["6,670 → 64 → 2", "ReLU, dropout 0.5"]),
@@ -206,8 +206,8 @@ def right_column(f):
                                    "     accuracy on the unseen test site"], center=False)
     for k, col in enumerate((DISEASE, SCANNER, INK)):
         f.ax.add_patch(Rectangle((x + 1.5, y - 5.15 - k * STEP), 1.6, 1.6, fc=col, ec="none", zorder=5))
-    y = f.down(cx, b, "per split: 3–6\nsplits × 3 seeds")
-    b = f.node(x, y, w, "Gain or tie", ["bootstrap CI · sign test · paired t · Holm",
+    y = f.down(cx, b, "per split: 3–10\nsplits × 3 seeds")
+    b = f.node(x, y, w, "Gain or tie", ["t-interval · sign test · paired t · Holm",
                                         "gain: CI excludes 0 and Holm p < 0.05"],
                fc=DARK, ec=DARK, tc="#f7f6f2", lc="#d5dae3")
     return entry_y, b

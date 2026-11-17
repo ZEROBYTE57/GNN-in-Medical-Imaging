@@ -27,6 +27,7 @@ CXB/docs/paper-outline.md
 CXB/docs/stats.md
 presentations/
 paper/
+master_draft/
 
 # Data (large or licence-bound): never commit
 CXB/data/raw/
@@ -51,3 +52,6 @@ GNN/*.pdf
 
 # Archives (e.g. the paper zip made for Overleaf): never committed
 *.zip
+
+# M.Tech thesis report (names, affiliation, unpublished results): private, like paper/ and master_draft/
+thesis_report/

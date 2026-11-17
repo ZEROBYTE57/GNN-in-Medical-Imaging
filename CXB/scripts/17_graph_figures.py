@@ -308,7 +308,7 @@ def fig_matrices(c, names):
     lobe = np.array([lobe_of(n) for n in names])
     order = np.lexsort((np.arange(R), lobe))
     bounds = np.where(np.diff(lobe[order]))[0] + 0.5
-    mats = [("A. Planted effect\n(change added to fake patients)", c["planted"], "Oranges"),
+    mats = [("A. Planted effect\n(change added to pseudo-patients)", c["planted"], "Oranges"),
             ("B. Scanner effect\n(scanner B − scanner A)", c["scanner"], "Blues"),
             ("C. GCN explanation,\n50% shortcut", edge_matrix(c["map_gcn_plain_50"], R), "Greys"),
             ("D. GCN explanation,\n90% shortcut", edge_matrix(c["map_gcn_plain_90"], R), "Greys")]

@@ -42,6 +42,8 @@ CONDITIONS = [("train", 0.5), ("train", 0.7), ("train", 0.9), ("both", 0.9)]
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--splits", type=int, default=3)
+    ap.add_argument("--split-start", type=int, default=0,
+                    help="first split (to add splits without rerunning earlier ones)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--seeds", default=None, help="comma list; overrides --seed (drift curve)")
     ap.add_argument("--conditions", default=None,
@@ -73,7 +75,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     rows, meta = [], {}
     print(f"gate 2 | {atlas} | disease m={args.m} {args.level} | splits {args.splits} | seed {args.seed} | {dev}")
-    for split in range(args.splits):
+    for split in range(args.split_start, args.split_start + args.splits):
         t0 = time.time()
         p = build_regions(fc_all, dx, site, dead, load_ts, m=args.m, level=args.level, split_seed=split, keep_ts=True)
         dec = build_decoy(p, load_ts, fc_all, dx, site, m=args.m, seed=split)
@@ -120,6 +122,8 @@ def main():
 
     df = pd.DataFrame(rows)
     tag = f"{args.level}_m{args.m}_seed{args.seed}" if not args.seeds else f"{args.level}_m{args.m}_seeds{args.seeds.replace(',', '')}_drift"
+    if args.split_start:
+        tag += f"_splits{args.split_start}-{args.split_start + args.splits - 1}"
     df.to_csv(out_dir / f"gate2_{tag}.csv", index=False)
     summ = (df.groupby(["design", "frac", "model", "explainer"])
               [["test_acc", "disease_auprc", "scanner_share", "scanner_share_wide", "disease_share"]].mean().round(3))

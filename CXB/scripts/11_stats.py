@@ -210,7 +210,7 @@ def main():
         out.append("")
 
     f = RES / "drift"
-    files = sorted(f.glob("gate2_*drift.csv")) if f.exists() else []
+    files = sorted(f.glob("gate2_*drift*.csv")) if f.exists() else []  # drift*: splits 0-2 plus 3-9
     if files:
         d = pd.concat([pd.read_csv(x) for x in files])
         d = d[(d.explainer == "saliency") & (d.design == "train")]

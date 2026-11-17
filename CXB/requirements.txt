@@ -9,3 +9,4 @@ nilearn>=0.11          # ABIDE download, atlas tools
 torch-geometric>=2.6   # GNN layers (pure-Python core; no compiled extensions needed)
 captum>=0.8            # gradient explainers
 pytest>=8
+neuroCombat>=0.2.12   # reference ComBat, used only for the parity check (scripts/23)

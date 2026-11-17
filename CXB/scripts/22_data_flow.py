@@ -161,7 +161,7 @@ def main():
 
     # row 2: benchmark
     top2 = y1 - 5.4
-    y2, p = f.box(XS[0], top2, "Planted disease", ["shared signal in 10 regions,", "fake patients only →",
+    y2, p = f.box(XS[0], top2, "Planted disease", ["shared signal in 10 regions,", "pseudo-patients only →",
                                                    "45 inside edges stronger"], fc=DISEASE_BG, ec=DISEASE, tc=DISEASE)
     a = f.inset(p)
     idx = np.where(c["disease"][iu])[0]                     # the 45 planted (inside) edges
@@ -173,7 +173,7 @@ def main():
                              node_size=size, edge_cmap=gf.CAT_CMAP, edge_vmin=-1, edge_vmax=1,
                              edge_kwargs={"linewidth": 0.7, "alpha": 0.9}, display_mode="z", axes=a, annotate=False,
                              colorbar=False)
-    _, p = f.box(XS[1], top2, "Model", ["trained on fake patients", "vs fake controls",
+    _, p = f.box(XS[1], top2, "Model", ["trained on pseudo-patients", "vs pseudo-controls",
                                         "(LR, MLP, GCN, BrainNetCNN)"])
     a = f.inset(p, equal=True)
     graph_glyph(a)

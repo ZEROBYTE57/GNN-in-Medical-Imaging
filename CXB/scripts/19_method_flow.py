@@ -137,9 +137,9 @@ def benchmark_band(p):
     lanes = [(5.2, 46.4, DISEASE, DISEASE_BG, "Disease effect: the known answer", [
         ("Choose disease regions", ["ranking set: site-stratified 20% of controls + all autism subjects",
                                     "Cohen's d per edge → top 10 regions by mean |d| → truth: 45 edges"]),
-        ("Fake labels", ["planting pool: the other 343 controls with no empty region",
+        ("Pseudo-labels", ["planting pool: the other 343 controls with no empty region",
                          "in each site, a random half labelled 'patient' (y = 1), per split"]),
-        ("Plant the effect (fake patients only)", ["shared random signal, orthogonal to the subject's own signals,",
+        ("Plant the effect (pseudo-patients only)", ["shared random signal, orthogonal to the subject's own signals,",
                                                    "added to the 10 regions' signals; connectivity recomputed"]),
         ("Calibrate the strength $\\ell$", ["mean shift of the 45 edges = $\\ell$ × median real autism effect",
                                            "$\\ell$ $\\in$ {1, 2, 4}; edges to other regions: 'don't care'"])]),
@@ -163,7 +163,7 @@ def benchmark_band(p):
     last = top - bh - 3 * (bh + gap)
     my, mh = 84.5, 6.4
     p.box(5.2, my, 94.2, mh, "Link the scanner to the label, per fold", [
-        "training and validation sites: scanner B for a fraction $\\rho$ of fake patients and $1-\\rho$ of fake controls "
+        "training and validation sites: scanner B for a fraction $\\rho$ of pseudo-patients and $1-\\rho$ of pseudo-controls "
         "($\\rho$ = 0.5 to 0.9); the test site is always 50/50,",
         "so at test the scanner carries no information about the label   →   benchmark data $(x_i, y_i, b_i)$"],
         ec=INK, lw=0.8)

@@ -58,22 +58,26 @@ def recovery():
 
 
 def drift():
-    files = sorted((F.RES / "drift").glob("gate2_*drift.csv"))
-    df = pd.read_csv(files[-1])
+    files = sorted((F.RES / "drift").glob("gate2_*drift*.csv"))  # splits 0-2 plus 3-9
+    df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     df = df[(df.explainer == "saliency") & (df.design == "train")]
-    s = F.per_run(df, ["model", "frac"], ["scanner_share", "disease_auprc", "test_acc"])
+    # Show the unit of analysis, the split: one point per split (mean over seeds and folds),
+    # and a line through the mean of the splits.
+    sp = df.groupby(["model", "frac", "split"])[["scanner_share", "disease_auprc", "test_acc"]].mean().reset_index()
     fig, axes = plt.subplots(1, 3, figsize=(W, 1.85))
     panels = [("scanner_share", "Scanner share (top 45)"), ("disease_auprc", "Disease AUPRC"),
-              ("test_acc", "Test accuracy")]
+              ("test_acc", "Test accuracy (zoomed axis)")]
     fr = sorted(df.frac.unique())
     for ax, (col, title) in zip(axes, panels):
         for i, model in enumerate(["mlp", "gcn"]):
-            m = [s.loc[(model, f), (col, "mean")] for f in fr]
-            sd = [s.loc[(model, f), (col, "std")] for f in fr]
-            ax.errorbar([int(100 * f) for f in fr], m, yerr=F.clip_err(m, sd), color=F.SERIES[i], marker=F.MARKERS[i],
-                        ms=3.6, capsize=2, elinewidth=0.8, label=model.upper())
+            g = sp[sp.model == model]
+            off = -1.2 if i == 0 else 1.2
+            ax.scatter(100 * g.frac + off, g[col], s=5, color=F.SERIES[i], alpha=0.55, linewidths=0)
+            m = [g[g.frac == f][col].mean() for f in fr]
+            ax.plot([int(100 * f) for f in fr], m, color=F.SERIES[i], marker=F.MARKERS[i], ms=3.6, lw=1.2,
+                    label=model.upper())
         ax.set_title(title, loc="left", color=F.INK)
-        ax.set_ylim(0, 1.02)
+        ax.set_ylim((0.55, 0.80) if col == "test_acc" else (0, 1.02))
         ax.set_xticks([50, 70, 90])
     axes[1].set_xlabel(r"Shortcut strength $\rho$ in training (%)")
     axes[0].legend(loc="upper left", handlelength=1.6)

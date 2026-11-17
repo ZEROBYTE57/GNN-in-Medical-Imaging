@@ -91,10 +91,10 @@ def fig_recovery():
 
 
 def fig_drift():
-    files = sorted((RES / "drift").glob("gate2_*drift.csv"))
+    files = sorted((RES / "drift").glob("gate2_*drift*.csv"))  # splits 0-2 plus 3-9
     if not files:
         return
-    df = pd.read_csv(files[-1])
+    df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     df = df[(df.explainer == "saliency") & (df.design == "train")]
     s = per_run(df, ["model", "frac"], ["scanner_share", "scanner_share_wide", "disease_auprc", "test_acc"])
     fig, axes = plt.subplots(1, 3, figsize=(9.6, 2.8))
