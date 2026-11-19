@@ -138,7 +138,7 @@ def benchmark_band(p):
         ("Choose disease regions", ["ranking set: site-stratified 20% of controls + all autism subjects",
                                     "Cohen's d per edge → top 10 regions by mean |d| → truth: 45 edges"]),
         ("Pseudo-labels", ["planting pool: the other 343 controls with no empty region",
-                         "in each site, a random half labelled 'patient' (y = 1), per split"]),
+                         "in each site, a random half labeled 'patient' (y = 1), per split"]),
         ("Plant the effect (pseudo-patients only)", ["shared random signal, orthogonal to the subject's own signals,",
                                                    "added to the 10 regions' signals; connectivity recomputed"]),
         ("Calibrate the strength $\\ell$", ["mean shift of the 45 edges = $\\ell$ × median real autism effect",
@@ -193,7 +193,7 @@ def fixes_band(p):
     p.box(30.4, 64.4, 69.0, 5.6, None, [
         "Training (neural models): Adam, learning rate $10^{-3}$, weight decay $10^{-3}$, batch 32, 150 epochs;",
         "weights of the epoch with the lowest validation loss after a 30-epoch warm-up;",
-        "inputs standardised inside each model with the training mean and SD of every entry"], ec=INK)
+        "inputs standardized inside each model with the training mean and SD of every entry"], ec=INK)
     p.arrow((28.6, 73.3), (30.4, 73.3))
 
 

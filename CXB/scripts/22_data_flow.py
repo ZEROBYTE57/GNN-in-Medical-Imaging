@@ -151,7 +151,7 @@ def main():
     a.set_xlim(0, len(ts))
     clean(a, frame=False)
     _, p = f.box(XS[2], top1, "116 × 116 matrix", ["correlate every pair, Fisher z", "→ 6,670 unique edges",
-                                                   "(the “fc” array)"])
+                                                   "(one matrix per subject)"])
     a = f.inset(p, equal=True)
     a.imshow(c["example"], cmap="RdBu_r", vmin=-1, vmax=1, interpolation="nearest")
     clean(a)

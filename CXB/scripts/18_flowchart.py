@@ -226,7 +226,7 @@ def cfsite(c, gf):
     cv.text(0.84, 0.53, "$\\mathcal{L} = \\mathrm{CE}(f(x_i), y_i) + \\mathrm{CE}(f(\\tilde{x}_i), y_i)$",
             fontsize=7, ha="center")
     cv.arrow((0.662, 0.53), (0.698, 0.53))
-    cv.text(0.70, 0.25, "At test: new sites are used as they are\n(no harmonisation, no counterfactuals)",
+    cv.text(0.70, 0.25, "At test: new sites are used as they are\n(no harmonization, no counterfactuals)",
             fontsize=6.3, color=MUTED, linespacing=1.25)
     cv.save("fig13_cfsite")
 
