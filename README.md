@@ -2,9 +2,13 @@
 
 M.Tech dissertation work on graph neural networks for medical imaging. The main project is **CXB**.
 
-## CXB: do brain-network explanations find the disease or the scanner?
+**In ML terms:** CXB is a ground-truth benchmark for explainable AI on graph neural networks. A known signal is injected into 848 real-world graphs (116 nodes each) from 19 data sources, and a spurious source-specific signal is correlated with the label during training only. This measures whether feature-attribution methods (saliency, Integrated Gradients, learned masks) find the true signal or a shortcut under domain shift, and compares fixes: batch-effect correction (ComBat) and counterfactual data augmentation (CF-Site).
 
-Explanations of brain-connectome classifiers are rarely checked against a known answer, and multi-site data lets a model learn the scanner instead of the disease. CXB (Connectome eXplanation Benchmark) makes the answer known:
+**Keywords:** graph neural networks (GCN, BrainNetCNN), explainable AI, feature attribution, shortcut learning, spurious correlations, domain shift, out-of-distribution evaluation, counterfactual data augmentation, leave-one-domain-out cross-validation, statistical testing (Holm correction), PyTorch Geometric, Captum, pytest.
+
+## CXB: do GNN explanations find the true signal or a shortcut?
+
+**Application: brain-network classification.** Explanations of brain-connectome classifiers are rarely checked against a known answer, and multi-site data lets a model learn the scanner instead of the disease. CXB (Connectome eXplanation Benchmark) makes the answer known:
 
 1. **Planted answer:** a known effect is planted into real healthy-control connectomes from ABIDE I (848 subjects, 19 sites, AAL-116), so the 45 "disease" connections are known.
 2. **Scanner shortcut:** a scanner effect sized from real site differences is linked to the label in training only.
