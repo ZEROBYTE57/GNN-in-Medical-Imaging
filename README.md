@@ -1,12 +1,12 @@
 # GNN-in-Medical-Imaging
 
-M.Tech dissertation work on graph neural networks for medical imaging. The main project is **CXB**.
+M.Tech dissertation work on graph neural networks for medical imaging. The project is termed as **CXB** refers to Connectome eXplanation Benchmark.
 
-**In ML terms:** CXB is a ground-truth benchmark for explainable AI on graph neural networks. A known signal is injected into 848 real-world graphs (116 nodes each) from 19 data sources, and a spurious source-specific signal is correlated with the label during training only. This measures whether feature-attribution methods (saliency, Integrated Gradients, learned masks) find the true signal or a shortcut under domain shift, and compares fixes: batch-effect correction (ComBat) and counterfactual data augmentation (CF-Site).
+CXB is a ground-truth benchmark for explainable AI on graph neural networks. A known signal is injected into 848 real-world graphs (116 nodes each) from 19 data sources, and a spurious source-specific signal is correlated with the label only durint the training process. This measures whether feature-attribution methods (saliency, Integrated Gradients, learned masks) finds the true signal or a spurious signal under domain shift, and compares fixes: batch-effect correction (ComBat) and counterfactual data augmentation (CF-Site).
 
 **Keywords:** graph neural networks (GCN, BrainNetCNN), explainable AI, feature attribution, shortcut learning, spurious correlations, domain shift, out-of-distribution evaluation, counterfactual data augmentation, leave-one-domain-out cross-validation, statistical testing (bootstrap CIs, Holm correction), PyTorch (models and explainers implemented from scratch), scikit-learn, pytest, CUDA.
 
-## CXB: do GNN explanations find the true signal or a shortcut?
+## CXB: do GNN explanations find the true signal or a spurious signal?
 
 **Application: brain-network classification.** Explanations of brain-connectome classifiers are rarely checked against a known answer, and multi-site data lets a model learn the scanner instead of the disease. CXB (Connectome eXplanation Benchmark) makes the answer known:
 
